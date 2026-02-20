@@ -1,8 +1,8 @@
 import csv
 import logging
 from datetime import datetime
-from maritime_scraper import scrape_ship_arrivals
-from fuel_scraper import scrape_florida_diesel_price
+from maritime_scraper import scrape_ship_arrivals  # pyre-ignore[21]
+from fuel_scraper import scrape_florida_diesel_price  # pyre-ignore[21]
 
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 

@@ -1,5 +1,5 @@
-import requests
-from bs4 import BeautifulSoup
+import requests  # pyre-ignore[21]
+from bs4 import BeautifulSoup  # pyre-ignore[21]
 import logging
 from typing import List, Dict
 

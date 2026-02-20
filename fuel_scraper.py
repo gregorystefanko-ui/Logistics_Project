@@ -1,10 +1,11 @@
-import requests
-from bs4 import BeautifulSoup
+import requests  # pyre-ignore[21]
+from bs4 import BeautifulSoup  # pyre-ignore[21]
 import logging
+from typing import Optional
 
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 
-def scrape_florida_diesel_price():
+def scrape_florida_diesel_price() -> Optional[str]:
     """Scrapes AAA Gas Prices and returns the current Florida diesel average as a string."""
     url = "https://gasprices.aaa.com/?state=FL"
     headers = {
@@ -14,7 +15,7 @@ def scrape_florida_diesel_price():
     diesel_price = None
 
     try:
-        logging.info(f"Fetching fuel data from AAA: {url}...")
+        logging.info("Fetching fuel data from AAA: %s...", url)
         response = requests.get(url, headers=headers, timeout=15)
         response.raise_for_status()
 
@@ -47,9 +48,9 @@ def scrape_florida_diesel_price():
         logging.warning("Could not find the specific Diesel Current Avg. value in the tables.")
 
     except requests.exceptions.RequestException as e:
-        logging.error(f"Failed to fetch data from AAA: {e}")
+        logging.error("Failed to fetch data from AAA: %s", e)
     except Exception as e:
-        logging.error(f"An unexpected error occurred: {e}")
+        logging.error("An unexpected error occurred: %s", e)
 
     return diesel_price
 
