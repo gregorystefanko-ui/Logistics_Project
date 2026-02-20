@@ -1,10 +1,11 @@
 import requests
 from bs4 import BeautifulSoup
 import logging
+from typing import List, Dict
 
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 
-def scrape_ship_arrivals():
+def scrape_ship_arrivals() -> List[Dict[str, str]]:
     """Scrapes ship arrivals from VesselFinder and returns a list of dictionaries."""
     url = "https://www.vesselfinder.com/ports/USPCV001"
     headers = {
@@ -15,10 +16,10 @@ def scrape_ship_arrivals():
         'Referer': 'https://www.vesselfinder.com/'
     }
     
-    arrivals_data = []
+    arrivals_data: List[Dict[str, str]] = []
 
     try:
-        logging.info(f"Fetching maritime data from VesselFinder...")
+        logging.info("Fetching maritime data from VesselFinder...")
         response = requests.get(url, headers=headers, timeout=15)
         response.raise_for_status()
 
@@ -71,9 +72,9 @@ def scrape_ship_arrivals():
                     })
 
     except requests.exceptions.RequestException as e:
-        logging.error(f"Failed to fetch data from VesselFinder: {e}")
+        logging.error("Failed to fetch data from VesselFinder: %s", e)
     except Exception as e:
-        logging.error(f"An unexpected error occurred: {e}")
+        logging.error("An unexpected error occurred: %s", e)
 
     return arrivals_data
 
