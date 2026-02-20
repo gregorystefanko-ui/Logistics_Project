@@ -12,14 +12,14 @@ def run_orchestrator():
     # 1. Scrape Maritime Data
     logging.info("\n--- Phase 1: Gathering Maritime Data ---")
     arrivals = scrape_ship_arrivals()
-    logging.info(f"Gathered {len(arrivals)} expected/arrived vessels.")
+    logging.info("Gathered %d expected/arrived vessels.", len(arrivals))
 
     # 2. Scrape Fuel Data
     logging.info("\n--- Phase 2: Gathering Fuel Data ---")
     diesel_price_str = scrape_florida_diesel_price()
     
     if diesel_price_str:
-        logging.info(f"Current FL Diesel Average: {diesel_price_str}")
+        logging.info("Current FL Diesel Average: %s", diesel_price_str)
     else:
         logging.warning("Failed to retrieve diesel price. Will record as 'Unknown'.")
         diesel_price_str = "Unknown"
@@ -50,10 +50,10 @@ def run_orchestrator():
                         diesel_price_str
                     ])
                     
-        logging.info(f"Successfully saved {max(1, len(arrivals))} records to {output_filename}.")
+        logging.info("Successfully saved %d records to %s.", max(1, len(arrivals)), output_filename)
 
     except Exception as e:
-        logging.error(f"Failed to write to {output_filename}: {e}")
+        logging.error("Failed to write to %s: %s", output_filename, e)
 
 if __name__ == "__main__":
     run_orchestrator()
