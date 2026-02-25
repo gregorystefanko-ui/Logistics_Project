@@ -1,30 +1,31 @@
 # Space Coast Logistics Orchestrator
 
-## Overview
+**An AI-Orchestrated, Self-Maintaining Data Pipeline**
 
-The **Space Coast Logistics Orchestrator** is a robust Python-based data pipeline engineered to track and correlate maritime and fuel data. Specifically, it monitors ship arrivals at **Port Canaveral** and cross-references this activity with **Florida diesel fuel prices**. 
+## Development and Transparency
+This project was engineered and iterated using the Antigravity Agentic IDE. By leveraging AI-assisted orchestration, the development lifecycle was compressed, resulting in a robust, automated pipeline that tracks maritime activity and economic indicators in real-time.
 
-By integrating these two critical data streams, the orchestrator provides valuable insights into regional supply chain dynamics and logistics costs along the Space Coast.
+## Features and Automation-First Architecture
+This system is a hands-off logistics tool designed to run without human intervention:
 
-## Features
+* **Scheduled Execution**: Utilizes Windows Task Scheduler to trigger the pipeline daily at 9:00 AM.
+* **Intelligent Catch-up**: Configured to execute immediately if a scheduled run is missed due to system downtime or sleep mode.
+* **Automated GitHub Sync**: The pipeline automatically stages, commits, and pushes new data to GitHub via a custom batch runner, maintaining a live, public-facing portfolio.
 
-- **Maritime Tracking**: Automated monitoring of vessel arrivals at Port Canaveral.
-- **Fuel Price Integration**: Real-time or batch ingestion of Florida diesel pricing data.
-- **Data Correlation**: Advanced pipeline logic to align maritime activity with fuel cost fluctuations.
+## Core Functions
+* **Maritime Tracking**: Automated monitoring of vessel arrivals and status at Port Canaveral.
+* **Fuel Price Integration**: Real-time ingestion of Florida diesel pricing to monitor regional logistics cost fluctuations.
+* **Data Correlation**: Pipeline logic aligns maritime activity with fuel cost fluctuations into a centralized logistics_data.csv file.
 
 ## Business Impact
-
-By combining real-time ship arrivals with current fuel pricing, this pipeline enables logistics companies to:
-- **Predict Shipping Costs**: Better estimate land-based transportation costs for incoming cargo.
-- **Automate Data Checks**: Replace manual checking of port schedules and fuel averages with an automated orchestrator, saving time and reducing human error.
+By replacing manual data checks with this automated orchestrator, logistics firms can:
+* **Eliminate Human Error**: Automated collection ensures 100% consistency in port logs and price tracking.
+* **Predictive Costing**: Aligning incoming cargo with current fuel rates to accurately estimate land-based transportation overhead.
 
 ## Technical Stack
+* **Orchestration**: Antigravity Agentic IDE (AI-assisted logic and batch automation).
+* **Core Logic**: Python.
+* **Libraries**: BeautifulSoup, Requests (Web Scraping); Pandas (Planned for analysis).
+* **Database**: CSV-based historical logging for easy ingestion into Excel or Power BI.
 
-- **Python**: Core scripting and orchestration language.
-- **BeautifulSoup**: Web scraping for both port arrival tables and fuel price values.
-- **Pandas**: (Planned) Data processing and analysis of the integrated CSV pipelines.
-- **Requests**: Handling HTTP requests for web scraping.
 
-## Development Environment
-
-This project was built and iterated using the **Antigravity Agentic IDE**, leveraging AI-assisted coding to accelerate the data pipeline's creation and orchestration.
